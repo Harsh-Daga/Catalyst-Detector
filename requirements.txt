@@ -1,0 +1,48 @@
+# ===== AUTONOMOUS CATALYST DETECTOR - PRODUCTION REQUIREMENTS =====
+
+# Core Database
+SQLAlchemy>=2.0.0
+
+# SEC Data Collection
+edgartools>=2.0.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+feedparser>=6.0.10
+httpx>=0.25.0
+
+# AI/ML
+groq>=0.4.0
+transformers>=4.35.0
+torch>=2.0.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+safetensors>=0.4.0
+
+# Utilities
+loguru>=0.7.2
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+tenacity>=8.2.0
+python-dateutil>=2.8.2
+pytz>=2023.3
+psutil>=5.9.0
+
+# M1 compatibility
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+
+# Caching
+diskcache>=5.6.0
+cachetools>=5.3.0
+
+# Hugging Face Datasets (for earnings call transcripts)
+datasets>=2.14.0
+huggingface-hub>=0.16.0
+
+# Technical Analysis
+TA-Lib>=0.6.0
+
+# Additional APIs
+yfinance>=0.2.0
+google-api-python-client>=2.0.0

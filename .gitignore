@@ -1,0 +1,126 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Data folder - ignore all contents except structure
+data/*
+!data/.gitkeep
+!data/README.md
+!data/cache/
+data/cache/*
+!data/cache/.gitkeep
+!data/logs/
+data/logs/*
+!data/logs/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/preferences/
+data/preferences/*
+!data/preferences/.gitkeep
+
+# Logs
+*.log
+nohup.out
+
+# PID files
+*.pid
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*.ipynb
+
+# Model files
+*.pth
+*.bin
+models/
+
+# Cache
+*.cache
+.cache/
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*.swp
+*~
+.env*.backup
+.env*.bak
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Documentation
+docs/_build/
+site/
+
+# Secrets (extra safety)
+secrets/
+credentials/
+*.key
+*.pem
+*.crt
+config.json

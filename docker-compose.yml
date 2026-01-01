@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  catalyst-detector:
+    build: .
+    container_name: catalyst-detector
+    restart: unless-stopped
+
+    # Environment variables (create .env file)
+    env_file:
+      - .env
+
+    # Alternative: specify environment variables directly
+    # environment:
+    #   - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+    #   - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    #   - GROQ_API_KEY=${GROQ_API_KEY}
+    #   - FMP_API_KEY=${FMP_API_KEY}
+    #   - SCAN_INTERVAL=300
+
+    # Persist database and logs
+    volumes:
+      - ./data:/app/data
+      - ./data/logs:/app/data/logs
+
+    # Resource limits (adjust as needed)
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 512M
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; conn = sqlite3.connect('data/catalysts.db'); conn.close()"]
+      interval: 5m
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+# Optional: Add a monitoring service
+  # watchtower:
+  #   image: containrrr/watchtower
+  #   container_name: catalyst-detector-watchtower
+  #   restart: unless-stopped
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   environment:
+  #     - WATCHTOWER_CLEANUP=true
+  #     - WATCHTOWER_POLL_INTERVAL=86400
+  #   command: catalyst-detector
+
+volumes:
+  data:
+    driver: local
